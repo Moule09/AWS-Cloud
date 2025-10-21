@@ -1,0 +1,106 @@
+🌩️ AWS Cloud Basics – Beginner Notes
+🧠 What is Cloud?
+
+Cloud means accessing computing services (like servers, databases, and storage) over the Internet instead of managing them on your own hardware.
+
+Example:
+
+You upload your photos to Google Drive.
+→ The files are stored on Google’s servers (the cloud).
+→ You don’t need to manage or maintain the storage hardware — Google does it for you.
+
+☁️ Major Cloud Providers
+
+AWS (Amazon Web Services)
+
+GCP (Google Cloud Platform)
+
+Azure (Microsoft)
+
+IBM Cloud
+
+💡 Benefits of Cloud
+
+Pay-as-you-go model: You only pay for what you use.
+
+Scalability: Increase or decrease resources anytime.
+
+High availability: Services run 24/7 across multiple regions.
+
+No maintenance: The provider manages infrastructure and updates.
+
+Security: Built-in encryption, access control, and compliance.
+
+🔐 Types of Cloud
+Type	Description	Example
+Public Cloud	Accessible by anyone over the internet.	AWS, GCP, Azure
+Private Cloud	Used within a single organization for better security.	Company-owned internal cloud
+Hybrid Cloud	Combination of public and private cloud.	Sensitive data in private, analytics in public
+⚙️ Cloud Computing Models
+Model	Full Form	Description	Example
+SaaS	Software as a Service	Ready-to-use software hosted by the provider.	Gmail, Google Docs
+PaaS	Platform as a Service	Provides a development platform and tools.	AWS Elastic Beanstalk, Google App Engine
+IaaS	Infrastructure as a Service	Provides virtual machines, storage, and networks.	AWS EC2, Azure Virtual Machines
+🧰 AWS Services Overview (for Data Engineering)
+Service	Category	Description	Example Use Case
+Amazon S3	Storage	Object-based storage for structured & unstructured data.	Store raw CSV, JSON, and log files.
+AWS Glue	ETL	Extract, Transform, and Load data using PySpark.	Clean and prepare data for analysis.
+AWS Athena	Query Service	Serverless SQL engine to query data directly from S3.	Run SQL queries on S3 data without ETL.
+Amazon Redshift	Data Warehouse	Store and analyze structured data at scale.	Analytical dashboards, BI reports.
+Amazon Kinesis	Streaming	Real-time data ingestion and processing.	Stream IoT sensor or log data.
+AWS Lambda	Compute	Run code without managing servers (serverless).	Trigger ETL jobs or alerts automatically.
+🪣 AWS S3 (Simple Storage Service)
+Problem it Solves:
+
+Traditional systems have limited, expensive storage and require manual management.
+S3 solves this by offering scalable, durable, and cheap cloud storage for any amount of data.
+
+✅ Key Features:
+
+Scalability – Automatically scales with data size.
+
+Durability & Availability – Data is stored across multiple regions.
+
+Data Protection – Supports encryption (SSE-S3, SSE-KMS).
+
+Versioning – Keeps multiple versions of objects for recovery.
+
+Object Lock – Prevents deletion or modification for a fixed time.
+
+Multipart Upload – Splits large files into smaller parts for faster uploads.
+
+📦 Example Use Case
+
+Scenario: You want to store your company’s monthly sales data files.
+
+import boto3
+
+# Create S3 client
+s3 = boto3.client('s3')
+
+# Upload file to S3 bucket
+s3.upload_file("sales_july.csv", "company-sales-bucket", "2025/july/sales_july.csv")
+
+print("✅ File successfully uploaded to S3!")
+
+
+Explanation:
+
+boto3 is AWS’s Python SDK.
+
+"sales_july.csv" → Your local file.
+
+"company-sales-bucket" → The target S3 bucket.
+
+"2025/july/sales_july.csv" → Folder structure inside the bucket.
+
+📘 Summary
+Concept	Description
+Cloud	Internet-based access to computing services
+AWS S3	Object-based scalable storage
+Glue + PySpark	For ETL & preprocessing
+Athena	Querying S3 data directly using SQL
+Redshift	For analytics and warehousing
+Kinesis	Streaming data processing
+Lambda	Run serverless computations
+Pay-as-you-go	Only pay for what you use
